@@ -1,0 +1,4 @@
+2026-04-30 02:22:35.333 [info] [CSS_DEV] DONE, 346 css modules (54ms)
+2026-04-30 02:22:35.449 [info] update#setState disabled
+2026-04-30 02:22:39.702 [error] TypeError: productService.builtInExtensionsEnabledWithAutoUpdates is not iterable
+2026-04-30 02:24:22.917 [info] Extension host with pid 859489 exited with code: 0, signal: unknown.

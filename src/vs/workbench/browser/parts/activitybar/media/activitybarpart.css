@@ -8,6 +8,19 @@
 	height: 100%;
 }
 
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-search),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-source-control),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-debug-alt),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-extensions),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-beaker),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-chat),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-chat-sparkle),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-remote-explorer),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-account),
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:has(.codicon-gear) {
+	display: none;
+}
+
 /* Activity Bar - shadow when sidebar is hidden or on the right */
 .monaco-workbench.nosidebar .part.activitybar {
 	box-shadow: var(--vscode-shadow-md);

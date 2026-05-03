@@ -1,0 +1,126 @@
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'product.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/platform/agentHost/node/agentHostMain.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/platform/agentHost/node/agentHostServerMain.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/api/browser/viewsExtensionPoint.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/browser/layout.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/browser/parts/activitybar/media/activitybarpart.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/browser/parts/globalCompositeBar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/browser/parts/paneCompositeBar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/contrib/chat/browser/actions/chatContinueInAction.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/contrib/chat/browser/chatParticipant.contribution.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/contrib/debug/browser/debug.contribution.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/contrib/extensions/browser/extensions.contribution.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/contrib/scm/browser/scm.contribution.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/contrib/search/browser/search.contribution.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/services/accounts/browser/defaultAccount.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vs/workbench/workbench.common.main.ts', LF will be replaced by CRLF the next time Git touches it
+.devcontainer/install-vscode.sh
+.devcontainer/post-create.sh
+.github/workflows/check-clean-git-state.sh
+build/azure-pipelines/linux/apt-retry.sh
+build/azure-pipelines/linux/build-snap.sh
+build/azure-pipelines/linux/setup-env.sh
+build/azure-pipelines/linux/verify-glibc-requirements.sh
+build/gulpfile.extensions.ts
+build/lib/compilation.ts
+build/lib/extensions.ts
+extensions/copilot/.agents/skills/anthropic-sdk-upgrader/SKILL.md
+extensions/copilot/.agents/skills/github-copilot-upgrader/SKILL.md
+extensions/copilot/.agents/skills/launch/SKILL.md
+extensions/copilot/.devcontainer/devcontainer-lock.json
+extensions/copilot/.devcontainer/devcontainer.json
+extensions/copilot/.esbuild.ts
+extensions/copilot/.eslint-ignore
+extensions/copilot/.eslintplugin/index.ts
+extensions/copilot/.eslintplugin/no-bad-gdpr-comment.ts
+extensions/copilot/.eslintplugin/no-funny-filename.ts
+extensions/copilot/.eslintplugin/no-gdpr-event-name-mismatch.ts
+extensions/copilot/.eslintplugin/no-instanceof-uri.ts
+extensions/copilot/.eslintplugin/no-missing-linebreak.ts
+extensions/copilot/.eslintplugin/no-nls-localize.ts
+extensions/copilot/.eslintplugin/no-restricted-copilot-pr-string.ts
+extensions/copilot/.eslintplugin/no-runtime-import.ts
+extensions/copilot/.eslintplugin/no-test-imports.ts
+extensions/copilot/.eslintplugin/no-test-only.ts
+extensions/copilot/.eslintplugin/no-unexternalized-strings.ts
+extensions/copilot/.eslintplugin/no-unlayered-files.ts
+extensions/copilot/.eslintplugin/package.json
+extensions/copilot/.eslintplugin/tsconfig.json
+extensions/copilot/.eslintplugin/utils.ts
+extensions/copilot/.gitattributes
+extensions/copilot/.github/CODENOTIFY
+extensions/copilot/.github/CODEOWNERS
+extensions/copilot/.github/ISSUE_TEMPLATE/config.yml
+extensions/copilot/.github/commands.json
+extensions/copilot/.github/copilot-instructions.md
+extensions/copilot/.github/dependabot.yml
+extensions/copilot/.github/instructions/model-prompts.instructions.md
+extensions/copilot/.github/instructions/prompt-tsx.instructions.md
+extensions/copilot/.github/instructions/vitest-unit-tests.instructions.md
+extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md
+extensions/copilot/.github/workflows/copilot-setup-steps.yml
+extensions/copilot/.github/workflows/ensure-node-modules-cache.yml
+extensions/copilot/.github/workflows/pr.yml
+extensions/copilot/.gitignore
+extensions/copilot/.mocha-multi-reporters.js
+extensions/copilot/.mocharc.js
+extensions/copilot/.npmrc
+extensions/copilot/.nvmrc
+extensions/copilot/.prettierignore
+extensions/copilot/.vscode-test.mjs
+extensions/copilot/.vscode/conversation.schema.json
+extensions/copilot/.vscode/extensions.json
+extensions/copilot/.vscode/extensions/test-extension/.vscode/launch.json
+extensions/copilot/.vscode/extensions/test-extension/bootstrap.ts
+extensions/copilot/.vscode/extensions/test-extension/main.ts
+extensions/copilot/.vscode/extensions/test-extension/package.json
+extensions/copilot/.vscode/extensions/visualization-runner/README.md
+extensions/copilot/.vscode/extensions/visualization-runner/docs/screenshot.png
+extensions/copilot/.vscode/extensions/visualization-runner/entry.js
+extensions/copilot/.vscode/extensions/visualization-runner/extension.ts
+extensions/copilot/.vscode/extensions/visualization-runner/package.json
+extensions/copilot/.vscode/launch.json
+extensions/copilot/.vscode/mcp.json
+extensions/copilot/.vscode/settings.json
+extensions/copilot/.vscode/snippets.code-snippets
+extensions/copilot/.vscode/state.schema.json
+extensions/copilot/.vscode/tasks.json
+extensions/copilot/.vscodeignore
+extensions/copilot/CHANGELOG.md
+extensions/copilot/CODE_OF_CONDUCT.md
+extensions/copilot/CONTRIBUTING.md
+extensions/copilot/CodeQL.yml
+extensions/copilot/LICENSE.txt
+extensions/copilot/README.md
+extensions/copilot/SECURITY.md
+extensions/copilot/assets/copilot.png
+extensions/copilot/assets/copilot.woff
+extensions/copilot/assets/debug-icon.svg
+extensions/copilot/assets/prompts/plan.prompt.md
+extensions/copilot/assets/prompts/skills/agent-customization/SKILL.md
+extensions/copilot/assets/prompts/skills/agent-customization/references/agent-instructions.md
+extensions/copilot/assets/prompts/skills/agent-customization/references/agents.md
+extensions/copilot/assets/prompts/skills/agent-customization/references/hooks.md
+extensions/copilot/assets/prompts/skills/agent-customization/references/instructions.md
+extensions/copilot/assets/prompts/skills/agent-customization/references/prompts.md
+extensions/copilot/assets/prompts/skills/agent-customization/references/skills.md
+extensions/copilot/assets/prompts/skills/create-agent/SKILL.md
+extensions/copilot/assets/prompts/skills/create-hook/SKILL.md
+extensions/copilot/assets/prompts/skills/create-instructions/SKILL.md
+extensions/copilot/assets/prompts/skills/create-prompt/SKILL.md
+extensions/copilot/assets/prompts/skills/create-skill/SKILL.md
+extensions/copilot/assets/prompts/skills/get-search-view-results/SKILL.md
+extensions/copilot/assets/prompts/skills/init/SKILL.md
+extensions/copilot/assets/prompts/skills/install-vscode-extension/SKILL.md
+extensions/copilot/assets/prompts/skills/project-setup-info-context7/SKILL.md
+extensions/copilot/assets/prompts/skills/project-setup-info-local/SKILL.md
+extensions/copilot/assets/prompts/skills/troubleshoot/SKILL.md
+extensions/copilot/build/.cachesalt
+extensions/copilot/build/listBuildCacheFiles.js
+extensions/copilot/build/npm-package-next.yml
+extensions/copilot/build/npm-package.yml
+extensions/copilot/build/pr-check-cache-files.ts
+extensions/copilot/build/pre-rele

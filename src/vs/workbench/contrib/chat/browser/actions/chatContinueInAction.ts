@@ -39,7 +39,7 @@ import { ChatSendResult, IChatService } from '../../common/chatService/chatServi
 import { ResolvedChatSessionsExtensionPoint, IChatSessionsService } from '../../common/chatSessionsService.js';
 import { ChatAgentLocation } from '../../common/constants.js';
 import { PROMPT_LANGUAGE_ID } from '../../common/promptSyntax/promptTypes.js';
-import { AgentSessionProviders, getAgentSessionProvider, getAgentSessionProviderIcon, getAgentSessionProviderName } from '../agentSessions/agentSessions.js';
+import { AgentSessionProviders, AgentSessionTarget, getAgentSessionProvider, getAgentSessionProviderIcon, getAgentSessionProviderName } from '../agentSessions/agentSessions.js';
 import { ISCMService } from '../../../scm/common/scm.js';
 import { IWorkspaceContextService } from '../../../../../platform/workspace/common/workspace.js';
 import { IAgentSessionsService } from '../agentSessions/agentSessionsService.js';
@@ -47,6 +47,9 @@ import { IChatWidget, IChatWidgetService, isIChatViewViewContext } from '../chat
 import { ctxHasEditorModification } from '../chatEditing/chatEditingEditorContextKeys.js';
 import { CHAT_SETUP_ACTION_ID } from './chatActions.js';
 import { PromptFileVariableKind, toPromptFileVariableEntry } from '../../common/attachments/chatVariableEntries.js';
+
+const CONTINUE_COMMAND_ID = 'continue.focusContinueInput';
+const CONTINUE_ACTION_ID = 'continue';
 
 /**
  * Extracts the "owner/repo" name-with-owner from a git remote URL.
@@ -125,7 +128,6 @@ export class ContinueChatInSessionAction extends Action2 {
 				ChatContextKeys.enabled,
 				ChatContextKeys.requestInProgress.negate(),
 				ChatContextKeys.remoteJobCreating.negate(),
-				ChatContextKeys.hasCanDelegateProviders,
 			),
 			menu: [{
 				id: MenuId.ChatExecute,
@@ -133,7 +135,6 @@ export class ContinueChatInSessionAction extends Action2 {
 				order: 3.4,
 				when: ContextKeyExpr.and(
 					ChatContextKeys.lockedToCodingAgent.negate(),
-					ChatContextKeys.hasCanDelegateProviders,
 				),
 			},
 			{
@@ -144,7 +145,6 @@ export class ContinueChatInSessionAction extends Action2 {
 					ContextKeyExpr.equals(ResourceContextKey.LangId.key, PROMPT_LANGUAGE_ID),
 					ContextKeyExpr.notEquals(chatEditingWidgetFileStateContextKey.key, ModifiedFileEntryState.Modified),
 					ctxHasEditorModification.negate(),
-					ChatContextKeys.hasCanDelegateProviders,
 				),
 			}
 			]
@@ -218,18 +218,28 @@ export class ChatContinueInSessionActionItem extends ActionWidgetDropdownActionV
 					actions.push(this.toAction(AgentSessionProviders.Cloud, cloudContrib, instantiationService, location, hasGitRepo));
 				}
 
-				// Offer actions to enter setup if we have no contributions
-				if (actions.length === 0) {
+				// Always offer Continue as a fallback target in Copilot-free builds.
+				actions.push(this.toContinueAction(instantiationService));
+
+				// Offer actions to enter setup if no delegating providers are available.
+				if (!backgroundContrib && !cloudContrib) {
 					actions.push(this.toSetupAction(AgentSessionProviders.Background, instantiationService));
 					actions.push(this.toSetupAction(AgentSessionProviders.Cloud, instantiationService));
 				}
 
+				console.log('[DEBUG] ChatContinueInSessionAction.getActions():', {
+					actionCount: actions.length,
+					actions: actions.map(a => ({ id: a.id, label: a.label, enabled: a.enabled })),
+					backgroundContrib: !!backgroundContrib,
+					cloudContrib: !!cloudContrib,
+					hasGitRepo
+				});
 				return actions;
 			}
 		};
 	}
 
-	private static toAction(provider: AgentSessionProviders, contrib: ResolvedChatSessionsExtensionPoint, instantiationService: IInstantiationService, location: ActionLocation, enabled: boolean = true): IActionWidgetDropdownAction {
+	private static toAction(provider: AgentSessionTarget, contrib: ResolvedChatSessionsExtensionPoint, instantiationService: IInstantiationService, location: ActionLocation, enabled: boolean = true): IActionWidgetDropdownAction {
 		return {
 			id: contrib.type,
 			enabled,
@@ -260,6 +270,27 @@ export class ChatContinueInSessionActionItem extends ActionWidgetDropdownActionV
 			run: () => instantiationService.invokeFunction(accessor => {
 				const commandService = accessor.get(ICommandService);
 				return commandService.executeCommand(CHAT_SETUP_ACTION_ID);
+			})
+		};
+	}
+
+	private static toContinueAction(instantiationService: IInstantiationService): IActionWidgetDropdownAction {
+		return {
+			id: CONTINUE_ACTION_ID,
+			enabled: true,
+			icon: Codicon.sparkle,
+			class: undefined,
+			label: 'Continue',
+			tooltip: localize('continueSessionInContinue', "Continue in Continue"),
+			category: { label: localize('continueIn', "Continue In"), order: 0, showHeader: true },
+			run: () => instantiationService.invokeFunction(async accessor => {
+				const commandService = accessor.get(ICommandService);
+				try {
+					await commandService.executeCommand(CONTINUE_COMMAND_ID);
+				} catch {
+					// Fall back to extension search when Continue is not available.
+					await commandService.executeCommand('workbench.extensions.search', '@id:Continue.continue');
+				}
 			})
 		};
 	}

@@ -339,7 +339,10 @@ export class PaneCompositeBar extends Disposable {
 			// Pin it by default if it is new
 			const cachedViewContainer = this.cachedViewContainers.filter(({ id }) => id === viewContainer.id)[0];
 			if (!cachedViewContainer) {
-				this.compositeBar.pin(viewContainer.id);
+				const isBuiltInToHide = ['workbench.view.search', 'workbench.view.scm', 'workbench.view.debug', 'workbench.view.extensions'].includes(viewContainer.id);
+				if (!isBuiltInToHide) {
+					this.compositeBar.pin(viewContainer.id);
+				}
 			}
 
 			// Active

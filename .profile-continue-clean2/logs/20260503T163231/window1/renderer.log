@@ -1,0 +1,30 @@
+2026-05-03 16:32:37.436 [info] Started local extension host with pid 3263268.
+2026-05-03 16:32:37.872 [info] [Continue.continue]: Command `continue.focusContinueInput` already registered by Continue - open-source AI code agent (Continue.continue)
+2026-05-03 16:32:38.720 [error] Unable to create workbench contribution 'workbench.contrib.startupPageRunner'. [createInstance] StartupPageRunnerContribution depends on UNKNOWN service onboardingService.
+2026-05-03 16:32:42.263 [warning] Authentication provider continue was not declared in the Extension Manifest.
+2026-05-03 16:32:42.274 [error] [Extension Host] Failed to register Continue config.yaml schema, most likely, YAML extension is not installed CodeExpectedError: Unable to write to User Settings because yaml.schemas is not a registered configuration.
+    at ConfigurationEditing.toConfigurationEditingError (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/workbench/services/configuration/common/configurationEditing.js:311:16)
+    at ConfigurationEditing.validate (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/workbench/services/configuration/common/configurationEditing.js:466:28)
+    at ConfigurationEditing.doWriteConfiguration (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/workbench/services/configuration/common/configurationEditing.js:141:20)
+    at Object.factory (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/workbench/services/configuration/common/configurationEditing.js:130:28)
+    at Queue.consume (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/base/common/async.js:587:42)
+    at vscode-file://vscode-app/home/dell/dev/vscode/out/vs/base/common/async.js:580:18
+    at new Promise (<anonymous>)
+    at Queue.queue (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/base/common/async.js:578:16)
+    at ConfigurationEditing.writeConfiguration (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/workbench/services/configuration/common/configurationEditing.js:128:27)
+    at WorkspaceService.writeConfigurationValue (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/workbench/services/configuration/browser/configurationService.js:880:49)
+    at async Promise.all (index 0)
+    at async Object.settled (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/base/common/async.js:1406:24)
+    at async WorkspaceService.updateValue (vscode-file://vscode-app/home/dell/dev/vscode/out/vs/workbench/services/configuration/browser/configurationService.js:287:9)
+2026-05-03 16:33:04.958 [error] [Extension Host] Error handling webview message: {
+  "msg": {
+    "messageId": "96ea6b09-8dfd-4595-9ce3-7ad6d2ee8962",
+    "messageType": "subprocess",
+    "data": {
+      "command": "which cn"
+    }
+  }
+}
+
+
+2026-05-03 16:33:05.963 [error] An unknown error occurred. Please consult the log for more details.

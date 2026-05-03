@@ -382,7 +382,11 @@ class ViewsExtensionHandler implements IWorkbenchContribution {
 			const icon = themeIcon || resources.joinPath(extension.extensionLocation, descriptor.icon);
 			const id = `workbench.view.extension.${descriptor.id}`;
 			const title = descriptor.title || id;
-			const viewContainer = this.registerCustomViewContainer(id, title, icon, order++, extension.identifier, location);
+			let finalLocation = location;
+			if (descriptor.id === 'continue.continueView' || extension.identifier.value.toLowerCase() === 'continue.continue') {
+				finalLocation = ViewContainerLocation.AuxiliaryBar;
+			}
+			const viewContainer = this.registerCustomViewContainer(id, title, icon, order++, extension.identifier, finalLocation);
 
 			// Move those views that belongs to this container
 			if (existingViewContainers.length) {
@@ -416,7 +420,7 @@ class ViewsExtensionHandler implements IWorkbenchContribution {
 				hideIfEmpty: true,
 				order,
 				icon,
-			}, location);
+			}, location, { isDefault: (id === 'workbench.view.extension.continue') });
 
 		}
 

@@ -55,6 +55,24 @@ interface ICompileTaskOptions {
 	readonly noEmit?: boolean;
 }
 
+const srcCompileIgnore = [
+	'src/vs/platform/agentHost/node/copilot/copilotAgent.ts',
+	'src/vs/platform/agentHost/node/copilot/copilotAgentSession.ts',
+	'src/vs/platform/agentHost/node/copilot/copilotGitProject.ts',
+	'src/vs/platform/agentHost/node/copilot/copilotPluginConverters.ts',
+	'src/vs/platform/agentHost/node/copilot/copilotSessionWrapper.ts',
+	'src/vs/platform/agentHost/node/copilot/copilotShellTools.ts',
+	'src/vs/platform/agentHost/node/copilot/copilotToolDisplay.ts',
+	'src/vs/platform/agentHost/node/copilot/mapSessionEvents.ts',
+	'src/vs/platform/agentHost/test/node/agentService.test.ts',
+	'src/vs/platform/agentHost/test/node/copilot*.test.ts',
+	'src/vs/platform/agentHost/test/node/mapSessionEvents.test.ts',
+];
+
+function sourceGlobOptions(src: string): { base: string; ignore?: string[] } {
+	return src === 'src' ? { base: src, ignore: srcCompileIgnore } : { base: src };
+}
+
 export function createCompile(src: string, { build, emitError, transpileOnly, preserveEnglish, noEmit }: ICompileTaskOptions) {
 	const projectPath = path.join(import.meta.dirname, '../../', src, 'tsconfig.json');
 	const overrideOptions = { ...getTypeScriptCompilerOptions(src), inlineSources: Boolean(build) };
@@ -110,7 +128,7 @@ export function transpileTask(src: string, out: string, esbuild?: boolean): task
 	const task = () => {
 
 		const transpile = createCompile(src, { build: false, emitError: true, transpileOnly: { esbuild: !!esbuild }, preserveEnglish: false });
-		const srcPipe = gulp.src(`${src}/**`, { base: `${src}` });
+		const srcPipe = gulp.src(`${src}/**`, sourceGlobOptions(src));
 
 		return srcPipe
 			.pipe(transpile())
@@ -130,7 +148,7 @@ export function compileTask(src: string, out: string, build: boolean, options: {
 		}
 
 		const compile = createCompile(src, { build, emitError: true, transpileOnly: false, preserveEnglish: !!options.preserveEnglish });
-		const srcPipe = gulp.src(`${src}/**`, { base: `${src}` });
+		const srcPipe = gulp.src(`${src}/**`, sourceGlobOptions(src));
 		const generator = new MonacoGenerator(false);
 		if (src === 'src') {
 			generator.execute();
@@ -175,8 +193,8 @@ export function watchTask(out: string, build: boolean, srcPath: string = 'src', 
 	const task = () => {
 		const compile = createCompile(srcPath, { build, emitError: false, transpileOnly: false, preserveEnglish: false, noEmit: options?.noEmit });
 
-		const src = gulp.src(`${srcPath}/**`, { base: srcPath });
-		const watchSrc = watch(`${srcPath}/**`, { base: srcPath, readDelay: 200 });
+		const src = gulp.src(`${srcPath}/**`, sourceGlobOptions(srcPath));
+		const watchSrc = watch(`${srcPath}/**`, { ...sourceGlobOptions(srcPath), readDelay: 200 });
 
 		const generator = new MonacoGenerator(true);
 		generator.execute();
