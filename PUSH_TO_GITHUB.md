@@ -91,9 +91,9 @@ Create `.github/ISSUE_TEMPLATE/bug_report.md`:
 [Describe the bug]
 
 ## Steps to Reproduce
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ## Expected Behavior
 [What should happen]
@@ -189,7 +189,7 @@ This keeps the repository size reasonable (~500MB with full history, ~200MB with
 ## Repository Size (Estimate)
 
 - **Source code**: ~200MB
-- **Git history**: ~300MB  
+- **Git history**: ~300MB
 - **Total**: ~500MB
 
 If size is an issue, you can:

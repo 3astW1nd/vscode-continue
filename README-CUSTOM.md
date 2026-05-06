@@ -13,7 +13,7 @@ This is a custom build of **Visual Studio Code - Open Source (Code - OSS)** with
 
 ### System Requirements
 - **Node.js**: 18.x or higher
-- **npm**: 9.x or higher  
+- **npm**: 9.x or higher
 - **Python**: 3.8+ (for build scripts)
 - **Git**: For version control
 - **Disk space**: ~5GB (source code + node_modules + build output)
@@ -196,7 +196,7 @@ kill -9 <PID>        # Kill the process
 
 ### Runtime Issues
 
-**Continue not appearing**: 
+**Continue not appearing**:
 - Make sure you launched with `--agents` flag
 - Check that Continue extension is installed: `Extensions → Continue`
 - Restart VS Code

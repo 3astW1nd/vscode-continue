@@ -347,6 +347,11 @@ configurationRegistry.registerConfiguration({
 			experiment: {
 				mode: 'auto'
 			}
+		},
+		'yaml.schemas': {
+			'type': 'object',
+			'description': localize('yaml.schemas', "Faked YAML schemas setting to support Continue extension."),
+			'default': {}
 		}
 	}
 });

@@ -304,7 +304,7 @@ Changes to source files will automatically recompile.
 # Unit tests
 ./scripts/test.sh
 
-# Integration tests  
+# Integration tests
 ./scripts/test-integration.sh
 
 # Specific test file

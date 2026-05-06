@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 
 	<meta http-equiv="Content-Security-Policy"
-		content="default-src 'none'; script-src 'sha256-TaWGDzV7c9rUH2q/5ygOyYUHSyHIqBMYfucPh3lnKvU=' 'self'; frame-src 'self'; style-src 'unsafe-inline';">
+		content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; frame-src 'self'; style-src 'unsafe-inline';">
 
 	<!-- Disable pinch zooming -->
 	<meta name="viewport"
@@ -913,10 +913,18 @@
 				hostMessaging.postMessage('no-csp-found', undefined);
 			} else {
 				try {
-					// Attempt to rewrite CSPs that hardcode old-style resource endpoint
 					const cspContent = csp.getAttribute('content');
 					if (cspContent) {
-						const newCsp = cspContent.replace(/(vscode-webview-resource|vscode-resource):(?=(\s|;|$))/g, data.cspSource);
+						let newCsp = cspContent.replace(/(vscode-webview-resource|vscode-resource):(?=(\s|;|$))/g, data.cspSource);
+						// Strip nonces (they override unsafe-inline)
+						newCsp = newCsp.replace(/'nonce-[^']+'/g, "");
+						// Force unsafe-inline and unsafe-eval
+						if (!newCsp.includes("'unsafe-inline'")) {
+							newCsp = newCsp.replace(/style-src/i, "style-src 'unsafe-inline'");
+						}
+						if (!newCsp.includes("'unsafe-eval'")) {
+							newCsp = newCsp.replace(/script-src/i, "script-src 'unsafe-inline' 'unsafe-eval'");
+						}
 						csp.setAttribute('content', newCsp);
 					}
 				} catch (e) {
