@@ -1,4 +1,0 @@
-2026-05-03 16:32:31.468 [info] [CSS_DEV] DONE, 346 css modules (59ms)
-2026-05-03 16:32:31.568 [info] update#setState disabled
-2026-05-03 16:33:21.473 [info] Extension host with pid 3263268 exited with code: 0, signal: unknown.
-2026-05-03 16:33:21.539 [error] [UtilityProcess id: 1, type: fileWatcher, pid: 3263239]: crashed with code 15 and reason 'killed'
