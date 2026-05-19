@@ -128,6 +128,10 @@ export function prepareBuiltInCopilotExtensionShims(platform: string, arch: stri
 
 	const extensionNodeModules = path.join(builtInCopilotExtensionDir, 'node_modules');
 	const copilotBase = path.join(extensionNodeModules, '@github', 'copilot');
+	if (!fs.existsSync(copilotBase)) {
+		console.log(`[prepareBuiltInCopilotExtensionShims] Copilot not found at ${copilotBase}, skipping.`);
+		return;
+	}
 	const copilotSdkBase = path.join(copilotBase, 'sdk');
 	if (!fs.existsSync(copilotSdkBase)) {
 		throw new Error(`[prepareBuiltInCopilotExtensionShims] Copilot SDK directory not found at ${copilotSdkBase}`);
