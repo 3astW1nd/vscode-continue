@@ -80,6 +80,23 @@
 				},
 				"publisherDisplayName": "Microsoft"
 			}
+		},
+		{
+		        "name": "Continue.continue",
+		        "version": "1.2.22",
+		        "sha256": "1b2de7d2091dc152755d0b26e73ea3a78d2a74ac58e16cddb67d151aa43b213a",
+		        "repo": "https://github.com/3astW1nd/vscode-continue.git",
+		        "vsix": "extensions/continue/continue.vsix",
+		        "metadata": {
+		                "id": "Continue.continue",
+		                "publisherId": {
+		                        "publisherId": "Continue",
+		                        "publisherName": "Continue",
+		                        "displayName": "Continue",
+		                        "flags": "verified"
+		                },
+		                "publisherDisplayName": "Continue"
+		        }
 		}
 	],
 	"onboardingKeymaps": [
